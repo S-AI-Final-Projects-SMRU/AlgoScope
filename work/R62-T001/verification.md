@@ -13,7 +13,10 @@
 | Empty | `[]` | `7` | index `-1`, `type: 'not-found'`, `foundIndex: null`, `array: []` | index `-1`, `type: 'not-found'`, `foundIndex: null`, `array: []` |
 
 ## Tool & Command Status
-- `node`: not installed (`command not found: node`)
-- `npm`: not installed (`command not found: npm`)
-- `node_modules`: not present in workspace
-- `npm test -- src/algorithms/course/r62-t001.test.js && npm run build && npm run lint`: **blocked / did not run** (exited `127`: `zsh:1: command not found: npm`). Run `npm install` followed by `npm test -- src/algorithms/course/r62-t001.test.js && npm run build && npm run lint` in an environment with Node.js >= 18.0.0 installed.
+## Tool & Command Status
+- `node`: `v26.14.0`
+- `npm`: `11.21.3`
+- `vitest`: `vitest/4.1.7 darwin-arm64 node-v26.14.0`
+- `npm test -- src/algorithms/course/r62-t001.test.js`: passed (3/3 tests, exit code `0`)
+- `npm run build`: passed (`vite build`, exit code `0`)
+- `npm run lint`: passed (`eslint`, exit code `0`)
