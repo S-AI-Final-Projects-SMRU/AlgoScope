@@ -4,15 +4,14 @@
 - `src/algorithms/searching/ternarySearchSteps.js`
 - `src/algorithms/course/r62-t001.test.js`
 
-## Explicit Fixture Cases (Verified via macOS JavaScriptCore `jsc`)
+## Explicit Fixture Cases (Verified via Vitest: `npm test -- src/algorithms/course/r62-t001.test.js`)
 
-| Case | Input Array | Target | Expected Result | Actual Result |
+| Case | Input Array | Target | Expected Result | Actual Result (Vitest) |
 | --- | --- | --- | --- | --- |
-| Found | `[1, 3, 5, 7, 9]` | `7` | index `3`, `type: 'found'`, `foundIndex: 3` | index `3`, `type: 'found'`, `foundIndex: 3` |
-| Missing | `[1, 3, 5, 7, 9]` | `4` | index `-1`, `type: 'not-found'`, `foundIndex: null` | index `-1`, `type: 'not-found'`, `foundIndex: null` |
-| Empty | `[]` | `7` | index `-1`, `type: 'not-found'`, `foundIndex: null`, `array: []` | index `-1`, `type: 'not-found'`, `foundIndex: null`, `array: []` |
+| Found | `[1, 3, 5, 7, 9]` | `7` | index `3`, `type: 'found'`, `foundIndex: 3` | Passed: index `3`, `type: 'found'`, `foundIndex: 3`, input unchanged |
+| Missing | `[1, 3, 5, 7, 9]` | `4` | index `-1`, `type: 'not-found'`, `foundIndex: null` | Passed: index `-1`, `type: 'not-found'`, `foundIndex: null` |
+| Empty | `[]` | `7` | index `-1`, `type: 'not-found'`, `foundIndex: null`, `array: []` | Passed: index `-1`, `type: 'not-found'`, `foundIndex: null`, `array: []` |
 
-## Tool & Command Status
 ## Tool & Command Status
 - `node`: `v26.14.0`
 - `npm`: `11.21.3`
