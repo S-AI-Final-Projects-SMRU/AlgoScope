@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { complexityMap } from '../../data/complexityMap'
+import { generateZAlgorithmSteps } from '../../algorithms/stringAlgo/zAlgorithmSteps'
 
 // ─── Algorithm metadata ────────────────────────────────────────────────────────
 const ALGO_META = {
@@ -103,32 +104,19 @@ function generateRabinKarpSteps(text, pattern) {
 }
 
 function generateZSteps(text, pattern) {
-  const steps = []
-  const s = pattern + '$' + text
-  const n = s.length,
-    m = pattern.length
-  const z = new Array(n).fill(0)
-  z[0] = n
-  let l = 0,
-    r = 0
-  for (let i = 1; i < n; i++) {
-    if (i < r) z[i] = Math.min(r - i, z[i - l])
-    while (i + z[i] < n && s[z[i]] === s[i + z[i]]) z[i]++
-    if (i + z[i] > r) {
-      l = i
-      r = i + z[i]
-    }
-    const textI = i - m - 1
-    if (textI >= 0) {
-      steps.push({
-        type: z[i] === m ? 'found' : 'compare',
-        textI,
-        zVal: z[i],
-        at: z[i] === m ? textI : null,
-      })
-    }
-  }
+  const { steps, patternLength: m } = generateZAlgorithmSteps(text, pattern)
   return steps
+    .filter((step) => step.i > m)
+    .map((step) => {
+      const textI = step.i - m - 1
+      const zVal = step.z[step.i]
+      return {
+        type: zVal === m ? 'found' : 'compare',
+        textI,
+        zVal,
+        at: zVal === m ? textI : null,
+      }
+    })
 }
 
 const GENERATORS = {
