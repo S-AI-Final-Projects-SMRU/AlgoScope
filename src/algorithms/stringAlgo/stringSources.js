@@ -1,7 +1,7 @@
 export const stringSources = {
-    kmp: {
-        javascript: {
-            code: `function computeLPS(pattern) {
+  kmp: {
+    javascript: {
+      code: `function computeLPS(pattern) {
   const lps = new Array(pattern.length).fill(0)
   let len = 0, i = 1
   while (i < pattern.length) {
@@ -33,9 +33,9 @@ function kmpSearch(text, pattern) {
 }
 
 console.log(kmpSearch('AABAACAADAABAABA', 'AABA'))`,
-        },
-        python: {
-            code: `def compute_lps(pattern):
+    },
+    python: {
+      code: `def compute_lps(pattern):
     lps = [0] * len(pattern)
     length, i = 0, 1
     while i < len(pattern):
@@ -64,9 +64,9 @@ def kmp_search(text, pattern):
     return matches
 
 print(kmp_search('AABAACAADAABAABA', 'AABA'))`,
-        },
-        cpp: {
-            code: `#include <iostream>
+    },
+    cpp: {
+      code: `#include <iostream>
 #include <vector>
 #include <string>
 using namespace std;
@@ -99,9 +99,9 @@ int main() {
     auto res = kmpSearch("AABAACAADAABAABA", "AABA");
     for (int idx : res) cout << idx << " ";
 }`,
-        },
-        java: {
-            code: `import java.util.*;
+    },
+    java: {
+      code: `import java.util.*;
 
 public class KMP {
     static int[] computeLPS(String pattern) {
@@ -133,12 +133,12 @@ public class KMP {
         System.out.println(kmpSearch("AABAACAADAABAABA", "AABA"));
     }
 }`,
-        },
     },
+  },
 
-    rabinkarp: {
-        javascript: {
-            code: `function rabinKarp(text, pattern, prime = 101) {
+  rabinkarp: {
+    javascript: {
+      code: `function rabinKarp(text, pattern, prime = 101) {
   const n = text.length, m = pattern.length
   const BASE = 256
   let patHash = 0, winHash = 0, h = 1
@@ -162,9 +162,9 @@ public class KMP {
 }
 
 console.log(rabinKarp('ABCCDABCDABDC', 'ABCD'))`,
-        },
-        python: {
-            code: `def rabin_karp(text, pattern, prime=101):
+    },
+    python: {
+      code: `def rabin_karp(text, pattern, prime=101):
     n, m, BASE = len(text), len(pattern), 256
     pat_hash = win_hash = 0
     h = pow(BASE, m - 1, prime)
@@ -184,9 +184,9 @@ console.log(rabinKarp('ABCCDABCDABDC', 'ABCD'))`,
     return matches
 
 print(rabin_karp('ABCCDABCDABDC', 'ABCD'))`,
-        },
-        cpp: {
-            code: `#include <iostream>
+    },
+    cpp: {
+      code: `#include <iostream>
 #include <vector>
 #include <string>
 using namespace std;
@@ -214,9 +214,9 @@ vector<int> rabinKarp(const string& text, const string& pattern, int prime = 101
 int main() {
     for (int i : rabinKarp("ABCCDABCDABDC", "ABCD")) cout << i << " ";
 }`,
-        },
-        java: {
-            code: `import java.util.*;
+    },
+    java: {
+      code: `import java.util.*;
 
 public class RabinKarp {
     static List<Integer> rabinKarp(String text, String pattern, int prime) {
@@ -243,12 +243,12 @@ public class RabinKarp {
         System.out.println(rabinKarp("ABCCDABCDABDC", "ABCD", 101));
     }
 }`,
-        },
     },
+  },
 
-    zalgorithm: {
-        javascript: {
-            code: `function zAlgorithm(s) {
+  zalgorithm: {
+    javascript: {
+      code: `function zAlgorithm(s) {
   const n = s.length
   const z = new Array(n).fill(0)
   z[0] = n
@@ -272,9 +272,9 @@ function zSearch(text, pattern) {
 }
 
 console.log(zSearch('AABXAABXCAABXAABXAY', 'AABXAABD'))`,
-        },
-        python: {
-            code: `def z_algorithm(s):
+    },
+    python: {
+      code: `def z_algorithm(s):
     n = len(s)
     z = [0] * n
     z[0] = n
@@ -289,20 +289,20 @@ console.log(zSearch('AABXAABXCAABXAABXAY', 'AABXAABD'))`,
     return z
 
 def z_search(text, pattern):
-    s = pattern + '$' + text
+    s = list(pattern) + [object()] + list(text)
     z = z_algorithm(s)
     m = len(pattern)
     return [i - m - 1 for i, val in enumerate(z) if i > m and val == m]
 
 print(z_search('AABXAABXCAABXAABXAY', 'AABXAABD'))`,
-        },
-        cpp: {
-            code: `#include <iostream>
+    },
+    cpp: {
+      code: `#include <iostream>
 #include <vector>
 #include <string>
 using namespace std;
 
-vector<int> zAlgorithm(const string& s) {
+vector<int> zAlgorithm(const vector<int>& s) {
     int n = s.size();
     vector<int> z(n, 0);
     z[0] = n;
@@ -316,7 +316,11 @@ vector<int> zAlgorithm(const string& s) {
 }
 
 vector<int> zSearch(const string& text, const string& pattern) {
-    string s = pattern + "$" + text;
+    vector<int> s;
+    s.reserve(pattern.size() + 1 + text.size());
+    for (unsigned char c : pattern) s.push_back(c);
+    s.push_back(-1);
+    for (unsigned char c : text) s.push_back(c);
     auto z = zAlgorithm(s);
     int m = pattern.size();
     vector<int> matches;
@@ -328,30 +332,33 @@ vector<int> zSearch(const string& text, const string& pattern) {
 int main() {
     for (int i : zSearch("AABXAABXCAABXAABXAY", "AABXAABD")) cout << i << " ";
 }`,
-        },
-        java: {
-            code: `import java.util.*;
+    },
+    java: {
+      code: `import java.util.*;
 
 public class ZAlgorithm {
-    static int[] zAlgorithm(String s) {
-        int n = s.length();
+    static int[] zAlgorithm(int[] s) {
+        int n = s.length;
         int[] z = new int[n];
         z[0] = n;
         int l = 0, r = 0;
         for (int i = 1; i < n; i++) {
             if (i < r) z[i] = Math.min(r - i, z[i - l]);
-            while (i + z[i] < n && s.charAt(z[i]) == s.charAt(i + z[i])) z[i]++;
+            while (i + z[i] < n && s[z[i]] == s[i + z[i]]) z[i]++;
             if (i + z[i] > r) { l = i; r = i + z[i]; }
         }
         return z;
     }
 
     static List<Integer> zSearch(String text, String pattern) {
-        String s = pattern + "$" + text;
-        int[] z = zAlgorithm(s);
         int m = pattern.length();
+        int[] s = new int[m + 1 + text.length()];
+        for (int i = 0; i < m; i++) s[i] = pattern.charAt(i);
+        s[m] = -1;
+        for (int i = 0; i < text.length(); i++) s[m + 1 + i] = text.charAt(i);
+        int[] z = zAlgorithm(s);
         List<Integer> matches = new ArrayList<>();
-        for (int i = m + 1; i < s.length(); i++)
+        for (int i = m + 1; i < s.length; i++)
             if (z[i] == m) matches.add(i - m - 1);
         return matches;
     }
@@ -360,6 +367,6 @@ public class ZAlgorithm {
         System.out.println(zSearch("AABXAABXCAABXAABXAY", "AABXAABD"));
     }
 }`,
-        },
     },
+  },
 }

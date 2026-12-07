@@ -18,6 +18,7 @@
 | Single `$` match | `"abc$def"` | `"$"` | `[3]` | Passed: `[3]` |
 | Empty text or pattern | `""` / `"aaaa"` | `"aa"` / `""` | `[]` | Passed: `[]` |
 | Isolated JS source snippet (`stringSources.zalgorithm.javascript.code` in `node:vm`) | `"aaaa"`, `"a$a"`, `"$$"` | `"aa"`, `"a"`, `"$"` | `[0, 1, 2]`, `[0, 2]`, `[0, 1]` | Passed: `[0, 1, 2]`, `[0, 2]`, `[0, 1]` |
+| Python & C++ source snippets (`stringSources.zalgorithm.python` / `.cpp`) | `"aaaa"`, `"a$a"`, `"$$"` | `"aa"`, `"a"`, `"$"` | `[0, 1, 2]`, `[0, 2]`, `[0, 1]` | Passed (`python3` and `clang++ -std=c++17`; Java snippet updated similarly using `int[]` with `-1` sentinel, no local JDK runtime) |
 
 ## Tool Versions & Command Results
 - `node`: `v26.14.0`
