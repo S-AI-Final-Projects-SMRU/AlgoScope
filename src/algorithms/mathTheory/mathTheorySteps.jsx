@@ -256,14 +256,81 @@ export function generateNaiveExpoSteps(base, exp) {
 // BIT MANIPULATION
 // ─────────────────────────────────────────────
 
+export const BIT_WIDTH = 8
+export const MAX_UINT8 = (1 << BIT_WIDTH) - 1
+
+const toBits = (n, width = BIT_WIDTH) => {
+  const bits = []
+  for (let i = width - 1; i >= 0; i--) bits.push((n >> i) & 1)
+  return bits
+}
+
+export function generatePopcountSteps(n) {
+  if (!Number.isInteger(n) || n < 0 || n > MAX_UINT8) {
+    throw new RangeError(
+      `Expected an integer in [0, ${MAX_UINT8}] for ${BIT_WIDTH}-bit unsigned width, got ${n}.`
+    )
+  }
+
+  const steps = []
+  let current = n
+  let count = 0
+
+  steps.push(
+    createStep({
+      lineKey: 'start',
+      type: 'start',
+      array: toBits(current),
+      message: `Count set bits in ${n} (${toBits(n).join('')}) under ${BIT_WIDTH}-bit unsigned width.`,
+      variables: { initial: n, value: current, count, bitWidth: BIT_WIDTH },
+      duration: 700,
+    })
+  )
+
+  while (current > 0) {
+    const previous = current
+    const lsb = current & -current
+    const bitPos = Math.log2(lsb)
+    const arrayIndex = BIT_WIDTH - 1 - bitPos
+    current = current & (current - 1)
+    count += 1
+
+    steps.push(
+      createStep({
+        lineKey: 'bitOp',
+        type: 'clear-bit',
+        array: toBits(current),
+        indices: [arrayIndex],
+        message: `Clear lowest set bit ${bitPos}: ${previous} & ${previous - 1} = ${current} (count = ${count}).`,
+        variables: {
+          initial: n,
+          previous,
+          value: current,
+          clearedBit: bitPos,
+          count,
+          bitWidth: BIT_WIDTH,
+        },
+        duration: 650,
+      })
+    )
+  }
+
+  steps.push(
+    createStep({
+      lineKey: 'result',
+      type: 'complete',
+      array: toBits(current),
+      message: `Population count of ${n} is ${count}.`,
+      variables: { initial: n, value: current, count, bitWidth: BIT_WIDTH },
+      duration: 900,
+    })
+  )
+
+  return steps
+}
+
 export function generateBitOpSteps(a, b, operation) {
   const steps = []
-
-  const toBits = (n) => {
-    const bits = []
-    for (let i = 7; i >= 0; i--) bits.push((n >> i) & 1)
-    return bits
-  }
 
   const bitsA = toBits(a)
   const bitsB = toBits(b)
