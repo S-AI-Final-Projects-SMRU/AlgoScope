@@ -30,5 +30,7 @@
 - `npx prettier --check src/algorithms/stringAlgo/zAlgorithmSteps.js src/algorithms/course/r62-t003.test.js src/components/stringAlgo/CanvasZAlgorithm.jsx src/components/stringAlgo/CompareMode.jsx src/algorithms/stringAlgo/stringSources.js`: passed (exit code `0`)
 
 ## Browser Smoke Check & Screenshots
-- Automated Chrome DevTools browser check could not connect (`DevToolsActivePort` missing because Chrome remote debugging at `chrome://inspect/#remote-debugging` is not enabled).
-- Manual step before opening PR: run `npm run dev`, verify `http://localhost:5173/string-algorithms?algo=zalgorithm` with `"aaaa"`/`"aa"` (`Matches: 3`, `Positions: [0, 1, 2]`) and `"a$a"`/`"a"` (`Matches: 2`, `Positions: [0, 2]`), and capture screenshots.
+- Verified manually via `npm run dev` at `http://localhost:5173/string-algorithms?algo=zalgorithm`:
+  - **Before fix (`a$a` / `a`):** missed index `0` (`Matches: 1`, `Positions: [2]`) — see `work/R62-T003/before-dollar.png`.
+  - **After fix (`aaaa` / `aa`):** `Matches: 3`, `Positions: [0, 1, 2]` — see `work/R62-T003/after-aaaa.png`.
+  - **After fix (`a$a` / `a`):** `Matches: 2`, `Positions: [0, 2]` — see `work/R62-T003/after-dollar.png`.
