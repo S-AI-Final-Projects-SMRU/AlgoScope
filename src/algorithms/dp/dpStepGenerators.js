@@ -1,5 +1,15 @@
 // ─── LCS ────────────────────────────────────────────────────────────────────
 export function generateLCSSteps(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string') {
+    return {
+      error: 'Unsupported input: generateLCSSteps requires string inputs.',
+      steps: [],
+      dp: [],
+      strA: '',
+      strB: '',
+    }
+  }
+
   const m = a.length,
     n = b.length
   const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0))
