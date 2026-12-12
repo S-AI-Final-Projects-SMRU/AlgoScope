@@ -262,7 +262,7 @@ public class RabinKarp {
 }
 
 function zSearch(text, pattern) {
-  const s = pattern + '$' + text
+  const s = [...pattern.split(''), Symbol('sep'), ...text.split('')]
   const z = zAlgorithm(s)
   const m = pattern.length
   return z.slice(m + 1).reduce((acc, val, i) => {
@@ -289,7 +289,7 @@ console.log(zSearch('AABXAABXCAABXAABXAY', 'AABXAABD'))`,
     return z
 
 def z_search(text, pattern):
-    s = pattern + '$' + text
+    s = list(pattern) + [object()] + list(text)
     z = z_algorithm(s)
     m = len(pattern)
     return [i - m - 1 for i, val in enumerate(z) if i > m and val == m]
@@ -302,7 +302,7 @@ print(z_search('AABXAABXCAABXAABXAY', 'AABXAABD'))`,
 #include <string>
 using namespace std;
 
-vector<int> zAlgorithm(const string& s) {
+vector<int> zAlgorithm(const vector<int>& s) {
     int n = s.size();
     vector<int> z(n, 0);
     z[0] = n;
@@ -316,7 +316,11 @@ vector<int> zAlgorithm(const string& s) {
 }
 
 vector<int> zSearch(const string& text, const string& pattern) {
-    string s = pattern + "$" + text;
+    vector<int> s;
+    s.reserve(pattern.size() + 1 + text.size());
+    for (unsigned char c : pattern) s.push_back(c);
+    s.push_back(-1);
+    for (unsigned char c : text) s.push_back(c);
     auto z = zAlgorithm(s);
     int m = pattern.size();
     vector<int> matches;
@@ -333,25 +337,28 @@ int main() {
       code: `import java.util.*;
 
 public class ZAlgorithm {
-    static int[] zAlgorithm(String s) {
-        int n = s.length();
+    static int[] zAlgorithm(int[] s) {
+        int n = s.length;
         int[] z = new int[n];
         z[0] = n;
         int l = 0, r = 0;
         for (int i = 1; i < n; i++) {
             if (i < r) z[i] = Math.min(r - i, z[i - l]);
-            while (i + z[i] < n && s.charAt(z[i]) == s.charAt(i + z[i])) z[i]++;
+            while (i + z[i] < n && s[z[i]] == s[i + z[i]]) z[i]++;
             if (i + z[i] > r) { l = i; r = i + z[i]; }
         }
         return z;
     }
 
     static List<Integer> zSearch(String text, String pattern) {
-        String s = pattern + "$" + text;
-        int[] z = zAlgorithm(s);
         int m = pattern.length();
+        int[] s = new int[m + 1 + text.length()];
+        for (int i = 0; i < m; i++) s[i] = pattern.charAt(i);
+        s[m] = -1;
+        for (int i = 0; i < text.length(); i++) s[m + 1 + i] = text.charAt(i);
+        int[] z = zAlgorithm(s);
         List<Integer> matches = new ArrayList<>();
-        for (int i = m + 1; i < s.length(); i++)
+        for (int i = m + 1; i < s.length; i++)
             if (z[i] == m) matches.add(i - m - 1);
         return matches;
     }

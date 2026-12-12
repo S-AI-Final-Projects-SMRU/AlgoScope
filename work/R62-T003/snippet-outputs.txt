@@ -1,0 +1,14 @@
+# Python (python3) — stringSources.zalgorithm.python.code
+python z_search('AABXAABXCAABXAABXAY', 'AABXAABD') -> []
+python z_search('aaaa', 'aa') -> [0, 1, 2]
+python z_search('a$a', 'a') -> [0, 2]
+python z_search('$$', '$') -> [0, 1]
+
+# C++ (clang++ -std=c++17) — stringSources.zalgorithm.cpp.code
+cpp zSearch("AABXAABXCAABXAABXAY", "AABXAABD") -> []
+cpp zSearch("aaaa", "aa") -> [0, 1, 2]
+cpp zSearch("a$a", "a") -> [0, 2]
+cpp zSearch("$$", "$") -> [0, 1]
+
+# Java — stringSources.zalgorithm.java.code
+Java snippet was not run (no Java Runtime / JDK is installed on this machine; javac exited with "Unable to locate a Java Runtime").
