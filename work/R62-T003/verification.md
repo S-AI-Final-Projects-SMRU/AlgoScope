@@ -18,7 +18,7 @@
 | Single `$` match | `"abc$def"` | `"$"` | `[3]` | Passed: `[3]` |
 | Empty text or pattern | `""` / `"aaaa"` | `"aa"` / `""` | `[]` | Passed: `[]` |
 | Isolated JS source snippet (`stringSources.zalgorithm.javascript.code` in `node:vm`) | `"aaaa"`, `"a$a"`, `"$$"` | `"aa"`, `"a"`, `"$"` | `[0, 1, 2]`, `[0, 2]`, `[0, 1]` | Passed: `[0, 1, 2]`, `[0, 2]`, `[0, 1]` |
-| Python & C++ source snippets (`stringSources.zalgorithm.python` / `.cpp`) | `"aaaa"`, `"a$a"`, `"$$"` | `"aa"`, `"a"`, `"$"` | `[0, 1, 2]`, `[0, 2]`, `[0, 1]` | Passed (`python3` and `clang++ -std=c++17`; Java snippet updated similarly using `int[]` with `-1` sentinel, no local JDK runtime) |
+| Python & C++ source snippets (`stringSources.zalgorithm.python` / `.cpp`) | `"AABXAABXCAABXAABXAY"`/`"AABXAABD"`, `"aaaa"`/`"aa"`, `"a$a"`/`"a"`, `"$$"`/`"$"` | `[]`, `[0, 1, 2]`, `[0, 2]`, `[0, 1]` | Passed (`python3` and `clang++ -std=c++17`; actual stdout saved in `work/R62-T003/snippet-outputs.txt`). Java snippet (`stringSources.zalgorithm.java.code`) was not run (no local Java Runtime / JDK installed). |
 
 ## Tool Versions & Command Results
 - `node`: `v26.14.0`
